@@ -1,0 +1,14 @@
+<app-navbar (loginClick)="loginOpen.set(true)"></app-navbar>
+<app-register-modal
+  [Open]="regisOpen()" 
+  (close)="regisOpen.set(false)">
+>
+<app-login-modal 
+  [Open]="loginOpen()" 
+  (close)="loginOpen.set(false)">
+</app-login-modal>
+
+</app-register-modal>
+
+
+<router-outlet></router-outlet>
