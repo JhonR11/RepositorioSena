@@ -1,0 +1,18 @@
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4" [ngClass]="borderClass">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-gray-600 text-sm font-medium">
+        {{ title }}
+      </p>
+      <p class="text-3xl font-bold text-gray-900 mt-2">
+        {{ value }}
+      </p>
+    </div>
+
+    <div class="p-3 rounded-lg" [ngClass]="iconBgClass">
+      <svg class="w-8 h-8" [ngClass]="iconColorClass" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <ng-content></ng-content>
+      </svg>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<section
+  class="relative min-h-screen bg-gray-50 dark:bg-gray-900 bg-cover bg-center"
+  style="background-image: url('https://amarillasdecolombia.co//imagenes/039ec9_2.jpg');"
+>
+  <div class="absolute inset-0 bg-white/1 backdrop-blur-sm"></div>
+  <div class="relative flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+    <a href="#" class="flex items-center mb-6 text-3xl font-bold text-white">
+      <i class="fa-solid fa-pencil"></i>
+      <h1 class="mx-7">Papeleria el Lapiz</h1>   
+    </a>
+    
+    <div class="w-full bg-white/90 backdrop-blur rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800/90 dark:border-gray-700">
+      <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+        <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+          Inicia Sesión 
+        </h1>
+        @if (errorMessage) {
+          <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+            <span class="font-medium">Error:</span> {{ errorMessage }}
+          </div>
+        }
+
+        @if (successMessage) {
+          <div class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
+            <span class="font-medium">Éxito:</span> {{ successMessage }}
+          </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4 md:space-y-6">
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+              Correo
+            </label>
+            <input 
+              type="email"
+              formControlName="email"
+              class="bg-gray-50 border text-gray-900 rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:text-white"
+              [ngClass]="{
+                'border-red-500 dark:border-red-500': email?.invalid && email?.touched,
+                'border-gray-300 dark:border-gray-600': email?.valid || email?.untouched
+              }"
+              placeholder="name@company.com"
+            >
+            @if (email?.invalid && email?.touched) {
+              <p class="mt-2 text-sm text-red-600 dark:text-red-500">
+                @if (email?.errors?.['required']) {
+                  El correo es requerido
+                }
+                @if (email?.errors?.['email']) {
+                  Ingresa un correo válido
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+              Contraseña
+            </label>
+            <input 
+              type="password"
+              formControlName="password"
+              class="bg-gray-50 border text-gray-900 rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:text-white"
+              [ngClass]="{
+                'border-red-500 dark:border-red-500': password?.invalid && password?.touched,
+                'border-gray-300 dark:border-gray-600': password?.valid || password?.untouched
+              }"
+              placeholder="••••••••"
+            >
+            @if (password?.invalid && password?.touched) {
+              <p class="mt-2 text-sm text-red-600 dark:text-red-500">
+                @if (password?.errors?.['required']) {
+                  La contraseña es requerida
+                }
+                @if (password?.errors?.['minlength']) {
+                  La contraseña debe tener al menos 6 caracteres
+                }
+              </p>
+            }
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex items-center text-sm text-gray-500 dark:text-gray-300">
+              <input 
+                type="checkbox" 
+                formControlName="rememberMe"
+                class="w-4 h-4 mr-2"
+              >
+              Remember me
+            </label>
+          </div>
+          <button
+            type="submit"
+            [disabled]="isLoading"
+            class="w-full text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed rounded-lg text-sm px-5 py-2.5 flex items-center justify-center"
+          >
+            @if (isLoading) {
+              <svg class="animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Cargando...
+            } @else {
+              Inicia sesión
+            }
+          </button>
+
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            No tienes cuenta todavia?
+            <a routerLink="/register" class="font-bold text-white hover:underline">
+              Registrate
+            </a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
